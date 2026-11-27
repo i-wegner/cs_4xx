@@ -3,12 +3,15 @@ import pandas as pd
 from scipy.spatial.distance import mahalanobis
 
 df = pd.read_csv('xyz.csv')
+data = df.to_numpy()
 
 x_array = np.array(df.iloc[:, 0])
 y_array = np.array(df.iloc[:, 1])
 z_array = np.array(df.iloc[:, 2])
 
-def one_D_outliers(arr):
+# function to return the top 7 outliers in an array
+# input must be np.array
+def seven_outliers(arr):
     arr_mean = arr.mean()
     arr = np.sort(arr)
     outliers = []
@@ -22,12 +25,23 @@ def one_D_outliers(arr):
             arr = np.delete(arr, -1)
 
     outliers = [float(x) for x in outliers]
-    return outliers
+    return np.array(outliers)
 
-x_outliers = one_D_outliers(x_array)
-y_outliers = one_D_outliers(y_array)
-z_outliers = one_D_outliers(z_array)
+x_outliers = seven_outliers(x_array)
+y_outliers = seven_outliers(y_array)
+z_outliers = seven_outliers(z_array)
 
-print('\nTop 7 outliers in the x dimension:', *x_outliers, sep='\n')
-print('\nTop 7 outliers in the y dimension:', *y_outliers, sep='\n')
-print('\nTop 7 outliers in the z dimension:', *z_outliers, sep='\n')
+print('\nTop 7 outliers in the (X):', *x_outliers, sep = '\n')
+print('\nTop 7 outliers in the (Y):', *y_outliers, sep = '\n')
+print('\nTop 7 outliers in the (Z):', *z_outliers, sep = '\n')
+
+data_mean = np.mean(data, axis = 0)
+s_inv = np.linalg.inv(np.cov(data, rowvar = False))
+maha_distances = np.array([
+    mahalanobis(row, data_mean, s_inv)
+    for row in data
+])
+
+maha_outliers = seven_outliers(maha_distances)
+print('\nTop 7 outliers (Mahalanobis):', *maha_outliers, sep = '\n')
+
