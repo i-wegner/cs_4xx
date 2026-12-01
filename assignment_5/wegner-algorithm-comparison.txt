@@ -1,0 +1,84 @@
+Dataset: 1000 rows, 2 features
+KNN  - Time: 0.0032s, Precision: 1.0000
+ABOD - Time: 0.4952s, Precision: 0.9900
+--------------------------------------------------
+Dataset: 10000 rows, 2 features
+KNN  - Time: 0.0117s, Precision: 0.9960
+ABOD - Time: 0.3518s, Precision: 0.9790
+--------------------------------------------------
+Dataset: 100000 rows, 2 features
+KNN  - Time: 0.1413s, Precision: 0.9913
+ABOD - Time: 3.2570s, Precision: 0.9780
+--------------------------------------------------
+Dataset: 1000 rows, 5 features
+KNN  - Time: 0.0035s, Precision: 1.0000
+ABOD - Time: 0.0337s, Precision: 1.0000
+--------------------------------------------------
+Dataset: 10000 rows, 5 features
+KNN  - Time: 0.0683s, Precision: 1.0000
+ABOD - Time: 0.3645s, Precision: 1.0000
+--------------------------------------------------
+Dataset: 100000 rows, 5 features
+KNN  - Time: 0.9146s, Precision: 1.0000
+ABOD - Time: 4.0104s, Precision: 0.9999
+--------------------------------------------------
+Dataset: 1000 rows, 20 features
+KNN  - Time: 0.0363s, Precision: 1.0000
+ABOD - Time: 0.2794s, Precision: 1.0000
+--------------------------------------------------
+Dataset: 10000 rows, 20 features
+KNN  - Time: 0.3374s, Precision: 1.0000
+ABOD - Time: 1.9734s, Precision: 1.0000
+--------------------------------------------------
+Dataset: 100000 rows, 20 features
+KNN  - Time: 30.0419s, Precision: 1.0000
+ABOD - Time: 34.8587s, Precision: 1.0000
+--------------------------------------------------
+Dataset: 1000 rows, 50 features
+KNN  - Time: 0.0251s, Precision: 1.0000
+ABOD - Time: 0.2605s, Precision: 1.0000
+--------------------------------------------------
+Dataset: 10000 rows, 50 features
+KNN  - Time: 0.4075s, Precision: 1.0000
+ABOD - Time: 2.3012s, Precision: 1.0000
+--------------------------------------------------
+Dataset: 100000 rows, 50 features
+KNN  - Time: 39.5821s, Precision: 1.0000
+ABOD - Time: 48.0743s, Precision: 1.0000
+--------------------------------------------------
+Dataset: 1000 rows, 100 features
+KNN  - Time: 0.0256s, Precision: 1.0000
+ABOD - Time: 0.2880s, Precision: 1.0000
+--------------------------------------------------
+Dataset: 10000 rows, 100 features
+KNN  - Time: 0.9209s, Precision: 1.0000
+ABOD - Time: 2.4601s, Precision: 1.0000
+--------------------------------------------------
+Dataset: 100000 rows, 100 features
+KNN  - Time: 59.4378s, Precision: 1.0000
+ABOD - Time: 64.8736s, Precision: 1.0000
+--------------------------------------------------
+Dataset: 1000 rows, 3 features, 20 neighbours
+LOF  - Time: 0.0038s, Precision: 0.0500
+--------------------------------------------------
+Dataset: 1000 rows, 3 features, 200 neighbours
+LOF  - Time: 0.0196s, Precision: 1.0000
+--------------------------------------------------
+Dataset: 10000 rows, 3 features, 20 neighbours
+LOF  - Time: 0.0400s, Precision: 0.0540
+--------------------------------------------------
+Dataset: 10000 rows, 3 features, 200 neighbours
+LOF  - Time: 0.2642s, Precision: 0.0830
+--------------------------------------------------
+Dataset: 10000 rows, 3 features, 2000 neighbours
+LOF  - Time: 2.6803s, Precision: 0.9980
+--------------------------------------------------
+Dataset: 100000 rows, 3 features, 20 neighbours
+LOF  - Time: 0.4938s, Precision: 0.0859
+--------------------------------------------------
+Dataset: 100000 rows, 3 features, 200 neighbours
+LOF  - Time: 2.7993s, Precision: 0.0416
+--------------------------------------------------
+Dataset: 100000 rows, 3 features, 2000 neighbours
+LOF  - Time: 34.6428s, Precision: 0.0745
+--------------------------------------------------

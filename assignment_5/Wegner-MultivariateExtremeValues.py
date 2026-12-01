@@ -68,9 +68,9 @@ def seven_outliers_maha(df, k = 7):
     rv = stats.chi2(df.shape[1])
     
     return pd.DataFrame({
-        'x coordinate': df.iloc[idx, 0],
-        'y coordinate' : df.iloc[idx, 1],
-        'z coordinate': df.iloc[idx, 2],
+        'x value': df.iloc[idx, 0],
+        'y value' : df.iloc[idx, 1],
+        'z value': df.iloc[idx, 2],
         'deviation': maha_array[idx],
         'prob \'belongs\'': 1 - rv.cdf(maha_array[idx] ** 2),
         'prob outlier': rv.cdf(maha_array[idx] ** 2),
