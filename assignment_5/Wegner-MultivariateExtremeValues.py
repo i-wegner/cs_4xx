@@ -26,83 +26,68 @@ def seven_outliers_1D(df, k = 7):
     z_cdf = stats.norm.cdf(z_arr[z_idx], z_mean, z_std)
 
     x_df = pd.DataFrame({
-        'index': x_idx,
         'x value': x_arr[x_idx],
         'y value': df.iloc[x_idx, 1],
         'z value': df.iloc[x_idx, 2],
         'deviation': x_dev[x_idx],
         'end': np.where(x_dev[x_idx] > 0, 'upper', 'lower'),
-        'prob x ≤ X': x_cdf,
+        'prob x <= X': x_cdf,
         'prob x > X': 1 - x_cdf,
         'smaller * 2': 2 * np.minimum(x_cdf, 1 - x_cdf)
     })
     y_df = pd.DataFrame({
-            'index': y_idx,
             'x value': df.iloc[y_idx, 0],
-            'value': y_arr[y_idx],
+            'y value': y_arr[y_idx],
             'z value': df.iloc[y_idx, 2],
             'deviation': y_dev[y_idx],
             'end': np.where(y_dev[y_idx] > 0, 'upper', 'lower'),
-            'prob x ≤ X': y_cdf,
+            'prob x <= X': y_cdf,
             'prob x > X': 1 - y_cdf,
             'smaller * 2': 2 * np.minimum(y_cdf, 1 - y_cdf)
         })
     z_df = pd.DataFrame({
-            'index': z_idx,
             'x value': df.iloc[z_idx, 0],
             'y value': df.iloc[z_idx, 1],
             'z value': z_arr[z_idx],
             'deviation': z_dev[z_idx],
             'end': np.where(z_dev[z_idx] > 0, 'upper', 'lower'),
-            'prob x ≤ X': z_cdf,
+            'prob x <= X': z_cdf,
             'prob x > X': 1 - z_cdf,
             'smaller * 2': 2 * np.minimum(z_cdf, 1 - z_cdf)
         })
     return x_df, y_df, z_df
 
-def seven_outliers_maha(data, k = 7):
-    data = np.asarray(data)
+def seven_outliers_maha(df, k = 7):
+    data = df.to_numpy()
     data_mean = np.mean(data, axis = 0)
     s_inv = np.linalg.inv(np.cov(data, rowvar = False))
     maha_array = np.array([
-        mahalanobis(row, data_mean, s_inv) for row in data # returns the distance from mean
+        mahalanobis(row, data_mean, s_inv) for row in data
     ])
-
-    #dev = maha_array - mean
-    idx = np.argsort(np.abs(maha_array))[-k:][::-1]
-    rv = stats.chi2(df = 3)
+    idx = np.argsort(maha_array)[-k:][::-1]
+    rv = stats.chi2(df.shape[1])
     
     return pd.DataFrame({
-        'index': idx,
-        'x coordinate': 1,
-        'y coordinate' : 1,
-        'z coordinate': 1,
+        'x coordinate': df.iloc[idx, 0],
+        'y coordinate' : df.iloc[idx, 1],
+        'z coordinate': df.iloc[idx, 2],
         'deviation': maha_array[idx],
         'prob \'belongs\'': 1 - rv.cdf(maha_array[idx] ** 2),
         'prob outlier': rv.cdf(maha_array[idx] ** 2),
     })
 
 df = pd.read_csv('xyz.csv')
-c = [0, 1, 5]
-print(f'vector:\n{df.loc[c]}\n')
-print(f'iloc:\n{df['X'][c]}')
-
-data = df.to_numpy()
 
 x_outliers, y_outliers, z_outliers = seven_outliers_1D(df)
-print(x_outliers)
-print(y_outliers)
-print(z_outliers)
-maha_outliers = seven_outliers_maha(data)
+maha_outliers = seven_outliers_maha(df)
 
 with open('wegner-multivariate-top-outliers.txt', 'w') as file:
-    file.write(f'{x_outliers}\n')
-    file.write(f'{y_outliers}\n')
-    file.write(f'{z_outliers}\n')
-    file.write(f'{maha_outliers}')
-
-
-""" 
-print('\nTop 7 outliers in the (X):', *x_outliers, sep = '\n')
-print('\nTop 7 outliers in the (Y):', *y_outliers, sep = '\n')
-print('\nTop 7 outliers in the (Z):', *z_outliers, sep = '\n') """
+    print(f'Top 7 X outliers\n {x_outliers.to_string()}\n', file = file)
+    print(f'Top 7 Y outliers\n {y_outliers.to_string()}\n', file = file)
+    print(f'Top 7 Z outliers\n {z_outliers.to_string()}\n', file = file)
+    print(f'Top 7 Maha outliers\n {maha_outliers.to_string()}\n', file = file)
+    for name, d in [('X', x_outliers), ('Y', y_outliers), ('Z', z_outliers)]:
+        overlap = maha_outliers[maha_outliers.index.isin(d.index)]
+        print(f'Mahalanobis outliers also in top 7 {name}:', file = file)
+        print(overlap.to_string() if not overlap.empty else '  (none)', file = file)
+        print(file = file)
